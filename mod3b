@@ -1,0 +1,94 @@
+index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>MVC Hello World</title>
+
+    <script
+        id="sap-ui-bootstrap"
+        type="text/javascript"
+        src="/sap/ui5/1/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_bluecrystal"
+        data-sap-ui-libs="sap.m">
+    </script>
+
+    <script>
+        // Tells SAPUI5 where to look for resources
+        sap.ui.localResources("content");
+
+        // Creates an instance of our view
+        content_view = sap.ui.view({
+            // Unique identifier for this instance
+            id: "idmain1",
+
+            // Location and name of the view
+            viewName: "content.Main",
+
+            // Type of view: XML
+            type: sap.ui.core.mvc.ViewType.XML
+        });
+
+        // Places the output of our view on this page
+        content_view.placeAt("uiArea");
+    </script>
+
+</head>
+
+<body class="sapUiBody">
+    <div id="uiArea"></div>
+</body>
+</html>
+
+
+contents/ main.view.xml
+
+<!-- this is a comment. in the next tag, the xmlns tags define namespaces, the 
+name after of the equality signs being the name of the namespace. In the code 
+below, we can use this name instead of the full path --> 
+<mvc:View controllerName="content.Main"  
+ xmlns:mvc="sap.ui.core.mvc" 
+ xmlns="sap.m"> 
+     
+ <!-- view content goes here --> 
+ <!-- this control creates a button that calls the function 
+ changeText when pressed --> 
+<Button id="mybutton" text="Hello World" press="changeText"/> 
+</mvc:View>
+
+contents/main.controller.js
+
+// the controller for the view Main 
+sap.ui.controller("content.Main", { 
+ 
+ // controller logic goes here 
+ onInit: function() { 
+ // this function is called when the view is instantiated.  
+ // Used to modify the view before displaying 
+}, 
+ 
+onExit: function() { 
+ // this function is called when the view is destroyed.  
+ // Used for clean-up activities 
+}, 
+ 
+onAfterRendering: function() { 
+ // this function is called when the view has been rendered.  
+ // Used for post-rendering manipulation of the HTML code 
+}, 
+onBeforeRendering: function() { 
+ // this function is called before the view is re-rendered  
+ // (not before first rendering) 
+},
+// custom function that is called when the button is clicked 
+// changes the text of the button that fires the event 
+changeText : function(oEvent) { 
+ // get the button control from the event 
+ var myButton = oEvent.getSource(); 
+ // change the button's text 
+ myButton.setText("clicked")
+} 
+ 
+});
