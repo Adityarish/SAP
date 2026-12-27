@@ -1,0 +1,6 @@
+GBI.xsodata
+
+service {
+    "GBI_DEMO"."GBI_DEMO_PRODUCT" as "Products";
+    "GBI_DEMO"."GBI_DEMO_CUSTOMER" as "Customers";
+}
